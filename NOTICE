@@ -28,9 +28,17 @@ license alongside this plugin's own MIT license:
 Each derived file includes an HTML comment at the top noting its provenance and
 the specific modifications made.
 
+  Condensed rewrites for small-context local models (qpowers):
+    qpowers/skills/qpowers-brainstorming/SKILL.md   (from brainstorming)
+    qpowers/skills/qpowers-writing-plans/SKILL.md   (from writing-plans)
+    qpowers/skills/qpowers-subagent-dev/SKILL.md    (from subagent-driven-development)
+    qpowers/skills/qpowers-tdd/SKILL.md             (from test-driven-development)
+    qpowers/agents/qpowers-implementer.md, qpowers/agents/qpowers-reviewer.md
+                                                    (from the subagent-driven-development prompts)
+
 The remaining files in this plugin (skills/design-by-contract-for-ai-agents/,
 skills/dispatching-prompts/, skills/receiving-prompts/, skills/using-cdbc/,
-skills/dispatching-plans/, ac, and project metadata) are original work
+skills/dispatching-plans/, the rest of qpowers/, ac, and project metadata) are original work
 Copyright (c) 2026 mwaddip, also under MIT (see LICENSE).
 
 ---
