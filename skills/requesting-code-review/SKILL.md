@@ -9,6 +9,10 @@ Upstream: https://github.com/obra/superpowers
 Modifications by mwaddip: attribution header; Integration section workflow names
 updated to cdbc equivalents (cdbc:dispatching-plans replaces subagent-driven-development;
 cdbc:executing-plans replaces executing-plans).
+Synced with superpowers 7.0.2: BASE_SHA example switched to
+`git merge-base origin/main HEAD` (the 6.4.1-era fix for phantom
+deletions on a branch main has moved past) with a `master` fallback,
+and the Common Rationalizations table imported verbatim.
 -->
 
 # Requesting Code Review
@@ -33,7 +37,12 @@ Dispatch a code reviewer subagent to catch issues before they cascade. The revie
 
 **1. Get git SHAs:**
 ```bash
-BASE_SHA=$(git rev-parse HEAD~1)  # or origin/main
+# Prefer the merge-base with the default branch — a bare `origin/main`
+# shows the base's newer files as phantom deletions once it has moved
+# past the branch point. Fall back to `master` for repos that use it.
+BASE_SHA=$(git merge-base origin/main HEAD 2>/dev/null \
+  || git merge-base origin/master HEAD 2>/dev/null \
+  || git rev-parse HEAD~1)
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
@@ -79,6 +88,13 @@ HEAD_SHA=$(git rev-parse HEAD)
 You: [Fix progress indicators]
 [Continue to Task 3]
 ```
+
+## Common Rationalizations
+
+| Excuse | Reality |
+|--------|---------|
+| "I'll just review the diff myself instead of dispatching a reviewer" | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
+| "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
 
 ## Integration with Workflows
 
