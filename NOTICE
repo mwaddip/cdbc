@@ -8,10 +8,15 @@ by Jesse Vincent.
   Original copyright:   Copyright (c) 2025 Jesse Vincent
   Original license:     MIT (see full text below)
 
+  Partial sync:         selected files synced with superpowers 7.0.2
+                        (see each file's HTML comment; the cdbc baseline
+                        remains forked from 5.1.0)
+
 The following files are derived from superpowers and remain under its MIT
 license alongside this plugin's own MIT license:
 
-  Verbatim (content unchanged, attribution header added):
+  Verbatim (content unchanged except for the attribution header, synced
+  with superpowers 7.0.2):
     skills/test-driven-development/SKILL.md
     skills/test-driven-development/writing-good-tests.md
     skills/requesting-code-review/code-reviewer.md
@@ -19,14 +24,25 @@ license alongside this plugin's own MIT license:
 
   Modified (cross-skill references re-namespaced to cdbc:, integration sections
   updated, or new sections added — see the HTML comment at the top of each file
-  for specific modifications):
-    skills/brainstorming/SKILL.md
+  for specific modifications; synced selectively with superpowers 7.0.2):
     skills/executing-plans/SKILL.md
     skills/requesting-code-review/SKILL.md
     skills/writing-multi-module-plans/SKILL.md  (derived from writing-plans)
 
 Each derived file includes an HTML comment at the top noting its provenance and
 the specific modifications made.
+
+Not derived from superpowers:
+
+  skills/brainstorming/SKILL.md is a community-sourced document (its
+  frontmatter declares `source: community`). Its Operating Mode,
+  Understanding Lock, and Decision Log sections have no counterpart in
+  any superpowers release, and the file was not forked from
+  superpowers:brainstorming at 5.1.0. It carries only cdbc-specific
+  additions (Module Decomposition step and Implementation Handoff
+  routing to cdbc:writing-multi-module-plans); earlier revisions of
+  this NOTICE and the file's HTML comment incorrectly described it as
+  "other content unchanged from upstream", which was not the case.
 
   Condensed rewrites for small-context local models (qpowers):
     qpowers/skills/qpowers-brainstorming/SKILL.md   (from brainstorming)

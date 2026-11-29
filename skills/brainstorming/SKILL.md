@@ -7,15 +7,26 @@ date_added: "2026-02-27"
 ---
 
 <!--
-Derived from superpowers:brainstorming (MIT, Copyright (c) 2025 Jesse Vincent).
-Upstream: https://github.com/obra/superpowers
+Provenance: community-sourced brainstorming skill (see `source: community`
+in the frontmatter). NOT a fork of superpowers:brainstorming — this file
+is structurally different from any superpowers release (its Operating
+Mode, Understanding Lock, and Decision Log sections have no counterpart
+upstream), and was imported from the community under the same MIT terms
+the rest of this plugin uses.
+
 Modifications by mwaddip:
-- Attribution header
+- Attribution header (this block).
 - New optional Step 8 (Module Decomposition) emitting a table that
-  cdbc:writing-multi-module-plans consumes
+  cdbc:writing-multi-module-plans consumes.
 - Implementation Handoff updated to route to cdbc:writing-multi-module-plans
-  when a Module Decomposition section is present
-- Other content unchanged from upstream
+  when a Module Decomposition section is present, otherwise upstream
+  superpowers:writing-plans.
+
+Not synced to superpowers 7.0.2: upstream brainstorming was rebuilt in
+7.0.0 and retuned through 7.0.2, but because this file is not derived
+from upstream brainstorming, there is no shared history to merge
+against; adopting upstream 7.0.2's brainstorming would be a wholesale
+replacement, not a sync, and is out of scope here.
 -->
 
 # Brainstorming Ideas Into Designs
