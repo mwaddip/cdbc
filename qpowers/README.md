@@ -33,7 +33,7 @@ guardrails come from observed failures rather than theory.
 ## Install
 The skills install with the [skills CLI](https://github.com/vercel-labs/skills):
 ```bash
-npx skills add https://github.com/mwaddip/cdbc/tree/main/qpowers -a opencode -g
+npx skills add https://github.com/mwaddip/cdbc/tree/master/qpowers -a opencode -g
 ```
 The agents, commands, plugin and shared rules are OpenCode files the skills CLI does
 not install; `install.sh` copies them (and the skills too, unless `--no-skills`):

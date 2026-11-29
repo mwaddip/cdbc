@@ -79,7 +79,7 @@ low-token models: the brainstorm → spec → plan → subagent-execution flow, 
 for small context windows and hardened for local models (evidence-cited specs,
 review loops in fresh contexts, phase gates, read and search caps). It targets
 [OpenCode](https://opencode.ai); the skills install with
-`npx skills add https://github.com/mwaddip/cdbc/tree/main/qpowers -a opencode -g`, and
+`npx skills add https://github.com/mwaddip/cdbc/tree/master/qpowers -a opencode -g`, and
 `qpowers/install.sh` adds the agents, commands and plugin. See its README.
 
 ## Optional: example global config
