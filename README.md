@@ -72,6 +72,16 @@ Skills become available under the `cdbc:` namespace (e.g., `cdbc:dispatching-pro
 /plugin update cdbc@cdbc-marketplace
 ```
 
+## qpowers: for small local models (OpenCode)
+
+[`qpowers/`](qpowers/README.md) is a minimized version of this workflow for
+low-token models: the brainstorm → spec → plan → subagent-execution flow, condensed
+for small context windows and hardened for local models (evidence-cited specs,
+review loops in fresh contexts, phase gates, read and search caps). It targets
+[OpenCode](https://opencode.ai); the skills install with
+`npx skills add https://github.com/mwaddip/cdbc/tree/master/qpowers -a opencode -g`, and
+`qpowers/install.sh` adds the agents, commands and plugin. See its README.
+
 ## Optional: example global config
 
 `extras/CLAUDE.md` and `extras/OVERRIDES.md` are sanitized versions of the author's own Claude Code global config — 20 cross-project working rules (communication style, brainstorming discipline, verification standards, project boundaries, observability) and 8 mechanical overrides (dead-code-first refactoring, phased execution, context-decay awareness, edit integrity, exhaustive rename search, truncation suspicion). They're starting points you can copy and customize:

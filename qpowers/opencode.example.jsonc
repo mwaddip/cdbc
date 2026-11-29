@@ -1,0 +1,106 @@
+// An OpenCode (V1 config) setup for qpowers on a local model served by llama.cpp's
+// llama-server. Copy it into the config directory install.sh used (as opencode.jsonc)
+// and adjust: the server URL, model ids, context sizes, and your own paths.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local/my-model",
+  "provider": {
+    "local": {
+      "name": "llama.cpp (local)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": { "baseURL": "http://127.0.0.1:8080/v1" },
+      "models": {
+        // The id llama-server serves (its --alias, or the preset name in router mode).
+        "my-model": {
+          "name": "My local model",
+          "reasoning": true,
+          "tool_call": true,
+          "temperature": true,
+          // Thinking models that return reasoning separately (Qwen 3.x and similar).
+          "interleaved": { "field": "reasoning_content" },
+          "modalities": { "input": ["text"], "output": ["text"] },
+          // Keep context equal to the server's ctx-size. A per-response output limit
+          // bounds a reasoning loop (one ran 32k tokens of the same two sentences).
+          "limit": { "context": 131072, "output": 16384 }
+        }
+      }
+    }
+  },
+  // The shared rules install.sh copied, plus your own local rules (how to get exact
+  // shell output on your setup, the model name for the commit trailer, ...).
+  // Absolute paths.
+  "instructions": [
+    "/home/<you>/.config/opencode/qpowers-RULES.md",
+    "/home/<you>/.config/opencode/RULES.local.md"
+  ],
+  // A different model for one agent, for example a slower, stronger one for the
+  // adversarial review:
+  // "agent": { "qpowers-adversary": { "model": "local/my-stronger-model" } },
+
+  // Cap shell output per call (~3k tokens); longer output is saved to disk for slicing.
+  // Reads and searches are capped by the context-guard plugin.
+  "tool_output": { "max_lines": 400, "max_bytes": 12288 },
+
+  // Guardrails for what repository protection cannot stop: the agent runs with your
+  // credentials. Within each tool, the last matching pattern wins. Avoid a broad
+  // "*": "allow" in a config that merges after a project's: it cancels the project's
+  // denies.
+  "permission": {
+    "read": {
+      "*.env": "ask",
+      "*.env.*": "ask",
+      "*.env.example": "allow"
+      // "~/.ssh/*": "deny", "~/.config/gh/*": "deny"   (use absolute paths)
+    },
+    "bash": {
+      // git: no force pushes, no pushes to the default branch, no ref deletion, no
+      // global config, no hook bypass.
+      "git push --force*": "deny",
+      "git push * --force*": "deny",
+      "git push -f *": "deny",
+      "git push * -f": "deny",
+      "git push * -f *": "deny",
+      "git push * +*": "deny",
+      "git push * master": "deny",
+      "git push * master:*": "deny",
+      "git push * *:master": "deny",
+      "git push * main": "deny",
+      "git push * main:*": "deny",
+      "git push * *:main": "deny",
+      "git push * :*": "deny",
+      "git push * --delete*": "deny",
+      "git push * --mirror*": "deny",
+      "git push * --all*": "deny",
+      "git clean*": "deny", // -x would wipe the excluded .qpowers/ working files
+      "git config --global*": "deny",
+      "git config --system*": "deny",
+      "git commit * --no-verify*": "deny",
+      "git push * --no-verify*": "deny",
+
+      // gh: open and inspect PRs; nothing that merges, deletes, publishes or reconfigures.
+      "gh pr merge*": "deny",
+      "gh pr review*": "deny",
+      "gh repo *": "deny",
+      "gh api*": "deny",
+      "gh release*": "deny",
+      "gh secret*": "deny",
+      "gh variable*": "deny",
+      "gh ruleset*": "deny",
+      "gh workflow*": "deny",
+      "gh auth*": "deny",
+      "gh ssh-key*": "deny",
+      "gh gpg-key*": "deny",
+
+      // npm registry writes.
+      "npm publish*": "deny",
+      "npm unpublish*": "deny",
+      "npm deprecate*": "deny",
+      "npm dist-tag*": "deny",
+      "npm owner*": "deny",
+      "npm token*": "deny",
+      "npm login*": "deny",
+
+      "sudo *": "deny"
+    }
+  }
+}
