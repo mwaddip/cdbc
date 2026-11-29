@@ -39,6 +39,16 @@ off-limits or need targeted reads.
   `printf '%s' <hex> | wc -c` (characters; bytes are half), `python3 -c`, `xxd`. What
   bytes mean to the reference is for the project's oracle to say, when the project
   file names one, never for you to work out by reading the hex.
+- Build, don't hand-encode. Express data in the highest-level form you can state
+  correctly (a constructor, an AST, source code, a builder) and let the project's
+  library or tool produce the serialized form. Hand-edit bytes only when the point is
+  an encoding the library refuses to produce, and then patch its output at an offset
+  the parser reports, and check the result with the oracle. A check that something is
+  rejected names the reason (the error class or message) you meant, not just "rejected":
+  wrong bytes are rejected too, for another reason.
+- The moment you think "I'm manually constructing...", "by hand", "let me count the
+  bytes" or "let me trace the hex", stop: that is the signal to find the builder,
+  parser or oracle that does it, usually in code the project already has.
 
 ## Reading and editing
 - Read a file, or at least the section, before editing it.
