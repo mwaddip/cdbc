@@ -8,7 +8,8 @@ description: Write and review the implementation plan for a spec (.qpowers/<topi
    directory `.qpowers/$ARGUMENTS/` and the review path
    `.qpowers/$ARGUMENTS/reviews/plan-r<N>.md` (N = 1, 2, 3).
 3. If the review has Critical or Important findings, resume the planner (its task_id)
-   with the review path and the findings, one line each, then review again. Stop when
+   with the review path and the findings, one line each, then review again with a new
+   `qpowers-plan-reviewer` (no `task_id`). Stop when
    a review has no Critical or Important finding (Minor ones need no new round), or
    after three rounds.
 4. Show the user the planner's last report and the reviewer's last verdict, with any

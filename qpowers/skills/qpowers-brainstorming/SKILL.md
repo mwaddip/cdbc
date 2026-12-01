@@ -147,8 +147,8 @@ previous round's findings and how the spec answered them.
 Copy the "Where things are" section of the project files (usually `AGENTS.local.md`) (reference sources, conformance clone,
 saved grade, probe), and the review path to write.
 ```
-Dispatch `qpowers-spec-reviewer` (with the spec path and
-`.qpowers/<topic>/reviews/spec-reviewer-r<N>.md`), then `qpowers-adversary` (with the
+Dispatch a new `qpowers-spec-reviewer` (no `task_id`; with the spec path and
+`.qpowers/<topic>/reviews/spec-reviewer-r<N>.md`), then a new `qpowers-adversary` (with the
 brief path and `.qpowers/<topic>/reviews/adversary-r<N>.md`): one at a time, never
 together.
 

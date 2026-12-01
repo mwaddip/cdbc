@@ -84,7 +84,7 @@ a security-sensitive one, or a plan so broken that every way forward is a guess.
      report, and replies.
    - Package the fix only: `FIX_BASE` = the HEAD the last review saw, then the same
      command as step 4 with `FIX_BASE..HEAD` into `reviews/NN-r<R>.diff`.
-   - Dispatch the reviewer in re-review mode with the findings list, the brief, the
+   - Dispatch a new reviewer (no `task_id`) in re-review mode with the findings list, the brief, the
      report and the new diff, writing `reviews/NN-r<R>.md`.
    - Ledger: `Task NN: fix round R/2 (X addressed, Y open: <one-liners>)`.
 

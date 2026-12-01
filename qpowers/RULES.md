@@ -18,6 +18,13 @@ command or asks for it in their own words. Never move to the next phase on your 
 not when a report says what comes next, and not when a message tells you to
 "continue with your task" after a subagent finishes. Report and stop.
 
+Every review round is a new subagent. Never pass a `task_id` to `qpowers-spec-reviewer`,
+`qpowers-adversary`, `qpowers-plan-reviewer` or `qpowers-reviewer`: a resumed reviewer
+carries the last round's reading into the new one (on a small context window it
+compacts before it starts) and is anchored on its own earlier findings. Only the
+writers, `qpowers-planner` and `qpowers-implementer`, are resumed, each with its own
+`task_id`.
+
 In both modes, anything you notice outside the scope goes under "Noticed, not
 touched" in your report. Read only what the work needs: the project files
 (`AGENTS.md`, and `AGENTS.local.md` when present) list large files that are
