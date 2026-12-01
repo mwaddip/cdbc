@@ -142,6 +142,16 @@ hard way across many parallel sessions and should not be re-learned per project.
     preamble. Subagents don't see system reminders or auto-loaded skills —
     if a rule matters, restate it or instruct them to read the file.
 
+## Memory
+
+21. **Don't double-update a fresh memory based on user remarks.** If you just
+    created or updated a memory and the user's next response makes you want to
+    revise the same memory again, pause first and ask whether that's their
+    intent — and if so, what additional context they want captured. User
+    remarks after a memory write may be tangential; don't assume they call for
+    another revision. Asking surfaces intent and avoids stacking edits that
+    drift from the user's actual point.
+
 ## Background
 
 > **Customize this section with your own context.** Useful things to include:
