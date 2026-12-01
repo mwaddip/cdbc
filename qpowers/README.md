@@ -61,7 +61,9 @@ Then:
 - `/qpowers-execute <topic>`: one implementer and one reviewer per task, a fix loop
   (Minor findings included), the gates, and a pull request with a merge checklist.
 
-Keep `.qpowers/` out of git (`.git/info/exclude`).
+Keep `.qpowers/` out of git (`.git/info/exclude`). OpenCode's search tools use
+ripgrep, which then skips it too; a `.ignore` file at the repository root containing
+`!/.qpowers/` (itself excluded from git) makes it searchable again.
 
 ## Lessons from running it
 - Turn on reasoning display (`/thinking` in OpenCode) and watch for loops; `Esc` stops a

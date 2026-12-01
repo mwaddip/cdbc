@@ -80,6 +80,9 @@ local rules say how to get the exact, complete output. Use it whenever:
 - Specs, plans, ledgers, reports and reviews live in `.qpowers/<topic>/` at the
   repository root. Keep it out of git (for example in `.git/info/exclude`). Never
   commit it and never delete it.
+- File search and listing tools may skip `.qpowers/` because git ignores it. If a
+  search does not show a file you expect there, open it by its exact path
+  (`.qpowers/<topic>/...`).
 
 ## Git and pull requests
 - Work on a branch `q/<short-topic>` made from a freshly fetched `origin/HEAD`
